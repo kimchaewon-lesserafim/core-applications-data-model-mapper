@@ -1,0 +1,847 @@
+%config {
+    %global proxy-object = {
+        "'X_PRPLWARE-COM_SoftwareModules.'" = "SoftwareModules."
+    };
+}
+
+%define {
+    /**
+     * Defines mapping for SoftwareModules commands
+     */
+    object '${vendor_prefix}SoftwareModules' {
+        /**
+         * Defines mapping for AddExecEnv command
+         */
+        object AddExecEnvCmd {
+            /**
+             * Path to a command to execute
+             */
+            %private %read-only string CmdPath = "Device.SoftwareModules";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "AddExecEnv";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                string Name;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                string Vendor;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                string Version;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                string ParentExecEnv;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                uint32 InitialRunLevel;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                int32 AllocatedMemory = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                int32 AllocatedDiskSpace = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                int32 AllocatedCPUPercent = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                int32 MaxBandwidthUpstream;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                int32 MaxBandwidthDownstream;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command AddExecEnv
+                 */
+                string AvailableRoles;
+            }
+        }
+
+        /**
+         * Defines mapping for SetRunLevel command
+         */
+        object SetRunLevelCmd {
+            /**
+             * Defines for which ExecEnv the SetRunLevel comand should be called
+             */
+            string CmdPath = "Device.SoftwareModules.ExecEnv.{i}";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "SetRunLevel";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same parameter of the tr-369 command SetRunLevel
+                 */
+                int32 RequestedRunLevel;
+            }
+        }
+
+        /**
+         * Defines mapping for ExecEnvRestart command
+         */
+        object ExecEnvRestartCmd {
+            /**
+             * Defines for which ExecEnv the SetRunLevel comand should be called
+             */
+            string CmdPath = "Device.SoftwareModules.ExecEnv.{i}";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "Restart";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same parameter of the tr-369 command ExecEnvRestart
+                 */
+                string RestartReason;
+            }
+        }
+
+        /**
+         * Defines mapping for ModifyConstraints command
+         */
+        object ModifyConstraintsCmd {
+            /**
+             * Defines for which ExecEnv the SetRunLevel comand should be called
+             */
+            string CmdPath = "Device.SoftwareModules.ExecEnv.{i}";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "ModifyConstraints";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same parameter of the tr-369 command ModifyConstraints
+                 */
+                bool Force;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command ModifyConstraints
+                 */
+                int32 AllocatedDiskSpace = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command ModifyConstraints
+                 */
+                int32 AllocatedMemory = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command ModifyConstraints
+                 */
+                int32 AllocatedCPUPercent = -1;
+            }
+        }
+
+        /**
+         * Defines mapping for ModifyAvailableRoles command
+         */
+        object ModifyAvailableRolesCmd {
+            /**
+             * Defines for which ExecEnv the SetRunLevel comand should be called
+             */
+            string CmdPath = "Device.SoftwareModules.ExecEnv.{i}";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "ModifyAvailableRoles";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same parameter of the tr-369 command ModifyAvailableRoles
+                 */
+                string AvailableRoles;
+            }
+        }
+
+        /**
+         * Defines mapping for ExecEnvDelete command
+         */
+        object ExecEnvDeleteCmd {
+            /**
+             * Defines for which ExecEnv the SetRunLevel comand should be called
+             */
+            string CmdPath = "Device.SoftwareModules.ExecEnv.{i}";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "Delete";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;             
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+        }
+
+        /**
+         * Defines mapping for SetRequestedState command
+         */
+        object SetRequestedStateCmd {
+            /**
+             * Defines for which ExecutionUnit the SetRunLevel comand should be called
+             */
+            string CmdPath = "Device.SoftwareModules.ExecutionUnit.{i}";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "SetRequestedState";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same parameter of the tr-369 command SetRequestedState
+                 */
+                string RequestedState;
+            }
+        }
+
+        /**
+         * Defines mapping for ModifyNetworkConfig command
+         */
+        object ModifyNetworkConfigCmd {
+            /**
+             * Defines for which ExecutionUnit the SetRunLevel comand should be called
+             */
+            string CmdPath = "Device.SoftwareModules.ExecutionUnit.{i}";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "ModifyNetworkConfig";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same object of the tr-369 command ModifyNetworkConfig
+                 */
+                object NetworkConfig {
+                    /**
+                     * Internal type of this object representation. For more information see README for more information
+                     */
+                    %private %read-only string target_type = "list";
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command ModifyNetworkConfig
+                     */
+                    string AccessInterfaces;
+                }
+            }
+        }
+
+        /**
+         * Defines mapping for DeploymentUnitUpdate command
+         */
+        object DeploymentUnitUpdateCmd {
+            /**
+             * Defines for which DeploymentUnit the SetRunLevel comand should be called
+             */
+            string CmdPath = "Device.SoftwareModules.DeploymentUnit.{i}";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "Update";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                string URL;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                string Username;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                string Password {
+                    on action read call hide_value;
+                }
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                bool RetainData = false;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                int32 AllocatedMemory = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                int32 AllocatedDiskSpace = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                int32 AllocatedCPUPercent = -1;
+
+                /**
+                 * Corresponds to the same object of the tr-369 command DeploymentUnitUpdate
+                 */
+                object HostObject[] {
+                    /**
+                     * Internal type of this object representation. For more information see README for more information
+                     */
+                    %private %read-only string target_type = "list";
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                     */
+                    string Source;
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                     */
+                    string Destination;
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                     */
+                    string Options;
+                }
+
+                /**
+                 * Corresponds to the same object of the tr-369 command DeploymentUnitUpdate
+                 */
+                object NetworkConfig {
+                    /**
+                     * Internal type of this object representation. For more information see README for more information
+                     */
+                    %private %read-only string target_type = "list";
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                     */
+                    string AccessInterfaces;
+                }
+
+                /**
+                 * Corresponds to the same object of the tr-369 command DeploymentUnitUpdate
+                 */
+                object EnvVariable[] {
+                    /**
+                     * Internal type of this object representation. For more information see README for more information
+                     */
+                    %private %read-only string target_type = "list";
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                     */
+                    string Key;
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                     */
+                    string Value;
+                }
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                string ModuleVersion;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                string RequiredRoles;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUpdate
+                 */
+                string OptionalRoles;
+            }
+        }
+
+        /**
+         * Defines mapping for DeploymentUnitUninstall command
+         */
+        object DeploymentUnitUninstallCmd {
+            /**
+             * Defines for which DeploymentUnit the SetRunLevel comand should be called
+             */
+            string CmdPath = "Device.SoftwareModules.DeploymentUnit.{i}";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "Uninstall";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same parameter of the tr-369 command DeploymentUnitUninstall
+                 */
+                bool RetainData = false;
+            }
+        }
+
+        /**
+         * Defines mapping for InstallDU command
+         */
+        object InstallDUCmd {
+            /**
+             * Path to a command to execute
+             */
+            %private %read-only string CmdPath = "Device.SoftwareModules";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "InstallDU";
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines input parameters
+             */
+            object Input {
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                string URL;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                string UUID;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                string Username;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                string Password {
+                    on action read call hide_value;
+                }
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                string ExecutionEnvRef;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                int32 AllocatedMemory = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                int32 AllocatedDiskSpace = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                int32 AllocatedCPUPercent = -1;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                bool AutoStart;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                string Signature;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                string ModuleVersion;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                string RequiredRoles;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                string OptionalRoles;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command InstallDU
+                 */
+                bool Privileged = true;
+
+                /**
+                 * Corresponds to the same object of the tr-369 command InstallDU
+                 */
+                object HostObject[] {
+                    /**
+                     * Internal type of this object representation. For more information see README for more information
+                     */
+                    %private %read-only string target_type = "list";
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command InstallDU
+                     */
+                    string Source;
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command InstallDU
+                     */
+                    string Destination;
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command InstallDU
+                     */
+                    string Options;
+                }
+
+                /**
+                 * Corresponds to the same object of the tr-369 command InstallDU
+                 */
+                object NetworkConfig {
+                    /**
+                     * Internal type of this object representation. For more information see README for more information
+                     */
+                    %private %read-only string target_type = "list";
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command InstallDU
+                     */
+                    string AccessInterfaces;
+                }
+
+                /**
+                 * Corresponds to the same object of the tr-369 command InstallDU
+                 */
+                object EnvVariable[] {
+                    /**
+                     * Internal type of this object representation. For more information see README for more information
+                     */
+                    %private %read-only string target_type = "list";
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command InstallDU
+                     */
+                    string Key;
+
+                    /**
+                     * Corresponds to the same parameter of the tr-369 command InstallDU
+                     */
+                    string Value;
+                }
+
+            }
+
+            /*
+            These output parameters are defined in tr-181-usp specification,
+            but are not supported by LCM.
+
+            object Output {
+                %read-only string UUID;
+
+                %read-only string Version;
+
+                %read-only string ExecEnvRef;
+            }
+            */
+        }
+    }
+}
+
+%populate {
+    on event "dm:object-changed" call process_command
+        filter 'path matches "${vendor_prefix}SoftwareModules\." &&
+                parameters.State.to == "Requested"';
+}
