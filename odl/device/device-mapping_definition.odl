@@ -1,0 +1,61 @@
+%define {
+    /**
+     * Defines mapping for Device commands
+     */
+    object '${vendor_prefix}Device' {
+        /**
+         * Defines mapping for SelfTestDiagnostics command
+         */
+        object SelfTestDiagnosticsCmd {
+            /**
+             * Path to a command to execute
+             */
+            %private %read-only string CmdPath = "Device";
+            /**
+             * Name of a command to execute
+             */
+            %private %read-only string CmdName = "SelfTestDiagnostics";
+
+            on event "dm:object-changed" call process_command filter 'parameters.State.to == "Requested"';
+
+            /* Indicates the current status of the command processing:
+             *  - None: default value (readonly);
+             *  - Requested: should be written to call command processing;
+             *  - Complete: indicates that the last request successfully completed (readonly);
+             *  - Error: indicates that the last request completed with errors (readonly).
+             */
+            string State {
+                default "None";
+                on action validate call check_enum ["None", "Requested", "Complete", "Error"];
+            }
+
+            /**
+             * Constains error message if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorMessage;
+
+            /**
+             * Constains error code if the State parameter contains Error,
+             * empty if the State contains Complete
+             */
+            %read-only string ErrorCode;
+
+            /**
+             * Defines output parameters
+             */
+            object Output {
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command SelfTestDiagnostics
+                 */
+                %read-only string Status;
+
+                /**
+                 * Corresponds to the same parameter of the tr-369 command SelfTestDiagnostics
+                 */
+                %read-only string Results;
+            }
+        }
+    }
+}

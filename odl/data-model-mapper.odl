@@ -1,0 +1,54 @@
+#include "mod_sahtrace.odl";
+
+%config {
+    // Application name
+    name = "data-model-mapper";
+
+    vendor_prefix = "X_PRPLWARE-COM_";
+
+    sahtrace = {
+        type = "syslog"
+    };
+
+    trace-zones = {
+        data-model-mapper = 300
+    };
+
+    extensions-dir = "extensions";
+
+    // Application specific settings
+    // persistent storage location
+    storage-path = "${rw_data_path}/${name}";
+    odl = {
+        load-dm-events = false,
+        dm-save = true,
+        dm-save-on-changed = true,
+        dm-save-delay = 1000,
+        directory = "${storage-path}/odl"
+    };
+
+    ubus = {
+        watch-ubus-events = true,
+        register-on-start-event = true
+    };
+
+    proxy-object = {
+    };
+
+    backend-dir = [ "/usr/bin/mods/usp", "/usr/bin/mods/amxb" ];
+
+    // This variable should be defined to point to a directory
+    // where dynamic mapping to be placed.
+    // runtime_odl_dir = "";
+}
+
+import "mod-dmproxy.so" as "proxy";
+import "${name}.so" as "${name}";
+
+// If runtime_odl_dir is defined, this include directive must be uncommented.
+// #include "${runtime_odl_dir}";
+
+%define {
+    entry-point proxy.dm_proxy_main;
+    entry-point data-model-mapper.data_model_mapper_main;
+}
